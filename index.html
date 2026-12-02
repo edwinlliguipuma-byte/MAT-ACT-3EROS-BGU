@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Plataforma Académica Oficial | Integral Indefinida de Monomios (3ro BGU)</title>
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary: #0f172a;
@@ -456,9 +458,7 @@
             border-color: var(--accent);
         }
 
-        /* =====================================================================
-           INFOGRAFÍA VISUAL PROFESIONAL (CÁLCULO INTEGRAL)
-           ===================================================================== */
+        /* INFOGRAFÍA VISUAL PROFESIONAL */
         .infographic-poster {
             background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
             border: 2px solid #bfdbfe;
@@ -727,9 +727,7 @@
             display: block;
         }
 
-        /* =====================================================================
-           TAREA GUIADA INTERACTIVA (6 PREGUNTAS)
-           ===================================================================== */
+        /* TAREA GUIADA INTERACTIVA (6 PREGUNTAS) */
         .tarea-card {
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
@@ -1083,178 +1081,42 @@
             text-align: center;
         }
 
-        /* =====================================================================
-           OPTIMIZACIÓN EXCLUSIVA PARA PANTALLAS MÓVILES (CELULARES)
-           ===================================================================== */
         @media (max-width: 640px) {
-            body {
-                padding: 6px 4px;
-                font-size: 16px;
-            }
-
-            .container {
-                border-radius: 14px;
-            }
-
-            header {
-                padding: 24px 14px;
-            }
-
-            .institution-badge {
-                font-size: 0.72rem;
-                padding: 5px 12px;
-                letter-spacing: 1px;
-            }
-
-            header h1 {
-                font-size: 1.32rem;
-            }
-
-            header p {
-                font-size: 0.94rem;
-            }
-
-            .header-meta {
-                gap: 6px;
-                margin-top: 12px;
-            }
-
-            .header-meta span {
-                font-size: 0.8rem;
-                padding: 5px 10px;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .learning-stepper {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .step-item {
-                padding: 10px 6px;
-                font-size: 0.78rem;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .section {
-                padding: 18px 12px;
-            }
-
-            h2.section-title {
-                font-size: 1.15rem;
-                margin-bottom: 16px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                padding: 14px;
-                gap: 14px;
-            }
-
-            .module-tabs {
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .tab-btn {
-                width: 100%;
-                justify-content: flex-start;
-                font-size: 0.9rem;
-                padding: 12px 14px;
-            }
-
-            .infographic-poster {
-                padding: 14px 10px;
-            }
-
-            .infographic-banner {
-                padding: 16px 14px;
-            }
-
-            .infographic-banner h3 {
-                font-size: 1.18rem;
-            }
-
-            .anatomy-box {
-                padding: 12px 10px;
-            }
-
-            .anatomy-flow {
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .anatomy-node {
-                width: 100%;
-                min-width: unset;
-            }
-
-            .anatomy-arrow {
-                transform: rotate(90deg);
-                line-height: 1;
-            }
-
-            .info-cards-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .seq-terms-row {
-                grid-template-columns: 1fr;
-            }
-
-            .hw-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .options-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .question-card, .tarea-card {
-                padding: 15px 12px;
-            }
-
-            .equation-display {
-                font-size: 1.12rem;
-                padding: 12px;
-            }
-
-            .quiz-top-bar {
-                top: 4px;
-                padding: 10px 12px;
-                gap: 8px;
-            }
-
-            .student-info-compact {
-                font-size: 0.8rem;
-                gap: 8px;
-            }
-
-            .timer-box {
-                width: 100%;
-                justify-content: center;
-                padding: 7px 12px;
-                font-size: 1.08rem;
-            }
-
-            .btn {
-                width: 100%;
-                padding: 14px 16px;
-                font-size: 0.92rem;
-            }
-
-            .report-card {
-                padding: 16px 12px;
-            }
-
-            .report-header h3 {
-                font-size: 1.22rem;
-            }
-
-            .score-number {
-                font-size: 2.6rem;
-            }
+            body { padding: 6px 4px; font-size: 16px; }
+            .container { border-radius: 14px; }
+            header { padding: 24px 14px; }
+            .institution-badge { font-size: 0.72rem; padding: 5px 12px; letter-spacing: 1px; }
+            header h1 { font-size: 1.32rem; }
+            header p { font-size: 0.94rem; }
+            .header-meta { gap: 6px; margin-top: 12px; }
+            .header-meta span { font-size: 0.8rem; padding: 5px 10px; width: 100%; justify-content: center; }
+            .learning-stepper { grid-template-columns: 1fr 1fr; }
+            .step-item { padding: 10px 6px; font-size: 0.78rem; border-bottom: 1px solid var(--border); }
+            .section { padding: 18px 12px; }
+            h2.section-title { font-size: 1.15rem; margin-bottom: 16px; }
+            .form-grid { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+            .module-tabs { flex-direction: column; gap: 8px; }
+            .tab-btn { width: 100%; justify-content: flex-start; font-size: 0.9rem; padding: 12px 14px; }
+            .infographic-poster { padding: 14px 10px; }
+            .infographic-banner { padding: 16px 14px; }
+            .infographic-banner h3 { font-size: 1.18rem; }
+            .anatomy-box { padding: 12px 10px; }
+            .anatomy-flow { flex-direction: column; gap: 6px; }
+            .anatomy-node { width: 100%; min-width: unset; }
+            .anatomy-arrow { transform: rotate(90deg); line-height: 1; }
+            .info-cards-grid { grid-template-columns: 1fr; gap: 14px; }
+            .seq-terms-row { grid-template-columns: 1fr; }
+            .hw-grid { grid-template-columns: 1fr; }
+            .options-grid { grid-template-columns: 1fr; }
+            .question-card, .tarea-card { padding: 15px 12px; }
+            .equation-display { font-size: 1.12rem; padding: 12px; }
+            .quiz-top-bar { top: 4px; padding: 10px 12px; gap: 8px; }
+            .student-info-compact { font-size: 0.8rem; gap: 8px; }
+            .timer-box { width: 100%; justify-content: center; padding: 7px 12px; font-size: 1.08rem; }
+            .btn { width: 100%; padding: 14px 16px; font-size: 0.92rem; }
+            .report-card { padding: 16px 12px; }
+            .report-header h3 { font-size: 1.22rem; }
+            .score-number { font-size: 2.6rem; }
         }
 
         @media print {
@@ -1292,13 +1154,16 @@
         <h2 class="section-title">1. Datos Informativos del Estudiante</h2>
 
         <div id="plataforma-badge" class="hidden" style="background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; padding:12px 16px; border-radius:10px; margin-bottom:16px; font-size:0.92rem; font-weight:700;">
-            🔗 Conectado con la Plataforma Matemática BGU • Tus datos han sido verificados automáticamente.
+            🔗 Conectado con EduMath LMS • Tus datos institucionales han sido vinculados automáticamente.
         </div>
 
         <div id="block-warning-box" class="hidden already-done-alert">
             <h3 style="color: var(--primary-mid); margin-bottom: 8px;">⚠ Evaluación ya registrada para este estudiante</h3>
             <p id="block-msg" style="color: var(--text-dark); margin-bottom: 10px;"></p>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">El sistema ha bloqueado un nuevo intento de examen para este registro. Puedes seguir estudiando la infografía, practicar la tarea guiada y revisar los 25 ejercicios del deber.</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">El sistema ha bloqueado un nuevo intento de examen para este registro. Puedes seguir estudiando la infografía, practicar la tarea guiada y revisar los 25 ejercicios del deber.</p>
+            <button type="button" onclick="desbloquearIntentoDocente()" class="btn btn-outline" style="padding:8px 14px; font-size:0.8rem; width:auto;">
+                🔒 Desbloquear Intento (Clave Docente)
+            </button>
         </div>
 
         <form id="student-form">
@@ -1358,9 +1223,7 @@
                 </button>
             </div>
 
-            <!-- =================================================================
-                 PANEL 1: INFOGRAFÍA PROFESIONAL DE INTEGRAL INDEFINIDA DE MONOMIOS
-                 ================================================================= -->
+            <!-- PANEL 1: INFOGRAFÍA PROFESIONAL DE INTEGRAL INDEFINIDA DE MONOMIOS -->
             <div id="panel-infografia" class="module-panel">
                 <div class="infographic-poster">
                     <div class="infographic-banner">
@@ -1607,9 +1470,7 @@
                 </div>
             </div>
 
-            <!-- =================================================================
-                 PANEL 2: TAREA GUIADA INTERACTIVA (6 PREGUNTAS ANTES DEL DEBER)
-                 ================================================================= -->
+            <!-- PANEL 2: TAREA GUIADA INTERACTIVA (6 PREGUNTAS ANTES DEL DEBER) -->
             <div id="panel-tarea" class="module-panel hidden">
                 <div style="background:var(--warning-soft); border:1px solid #fcd34d; border-radius:14px; padding:18px; margin-bottom:20px;">
                     <h3 style="color:#92400e; font-size:1.12rem; margin-bottom:6px;">🧠 Tarea Guiada de Entrenamiento (6 Ejercicios)</h3>
@@ -1634,9 +1495,7 @@
                 </div>
             </div>
 
-            <!-- =================================================================
-                 PANEL 3: DEBER PARA LA CASA (25 EJERCICIOS)
-                 ================================================================= -->
+            <!-- PANEL 3: DEBER PARA LA CASA (25 EJERCICIOS) -->
             <div id="panel-deber" class="module-panel hidden">
                 <div class="homework-instruction" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                     <div>
@@ -1706,7 +1565,7 @@
         </div>
 
         <h2 class="section-title">Evaluación Formativa • 20 Monomios (Calificado sobre 10 Puntos • 0.50 pts c/u)</h2>
-        <p style="margin-bottom: 20px; color: var(--text-muted);">Resuelve cada integral indefinida y selecciona la alternativa correcta. Al finalizar, tu nota se registrará automáticamente en la Plataforma Matemática BGU y en Google Sheets.</p>
+        <p style="margin-bottom: 20px; color: var(--text-muted);">Resuelve cada integral indefinida y selecciona la alternativa correcta. Al finalizar, tu nota se registrará automáticamente en la Plataforma EduMath LMS y en Google Sheets.</p>
 
         <form id="quiz-form">
             <div id="questions-container"></div>
@@ -1754,7 +1613,7 @@
         </div>
 
         <div class="sync-status-banner sync-warning no-print" id="plataforma-sync-status">
-            ⏳ Enviando calificación a la Plataforma Matemática BGU...
+            ⏳ Enviando calificación a EduMath LMS (Supabase)...
         </div>
 
         <div class="sync-status-banner sync-warning no-print" id="sync-status">
@@ -1770,58 +1629,83 @@
 </div>
 
 <script>
-    // URLs Institucionales
+    // CONEXIÓN DIRECTA A SUPABASE (EDUMATH LMS) Y GOOGLE SHEETS
+    const SUPABASE_URL = "https://khnyzidztbyuuwjjapij.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_UtzC5DJT-U5S3hEWqU1ncA_HhJCfAw3";
     const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzyTZYSlADwlSY-hq1Sj3F0V2QqfW4zEQU0oMqW_YYmOvjvIFnPPQeY2mON6XjVblvM/exec";
-    const PLATAFORMA_API_URL = "https://plataforma-matematicas-bgu.onrender.com";
 
-    // Parámetros recibidos desde la Plataforma Matemática BGU
+    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    // PARÁMETROS ENVIADOS DESDE LA PLATAFORMA EDUMATH LMS
     const urlParams = new URLSearchParams(window.location.search);
-    const PARAM_CEDULA = (urlParams.get("cedula") || "").trim();
-    const PARAM_EVALUACION_ID = (urlParams.get("evaluacion_id") || "").trim();
+    const PARAM_ESTUDIANTE_ID = (urlParams.get("estudiante_id") || urlParams.get("cedula") || "").trim();
+    const PARAM_ACTIVIDAD_ID = (urlParams.get("actividad_id") || urlParams.get("evaluacion_id") || "").trim();
+    const PARAM_NOMBRE = (urlParams.get("nombre") || "").trim();
+    const PARAM_CURSO = (urlParams.get("curso") || "").trim();
 
     document.addEventListener("DOMContentLoaded", async function() {
-        await autocompletarDesdePlataforma();
+        await autocompletarDesdeLMS();
         checkExistingAttempt();
         actualizarExploradorIntegral();
         renderizarTareaGuiada();
     });
 
     function getStorageKey() {
-        return PARAM_CEDULA
-            ? `enrique_noboa_3ro_sem1_monomios_${PARAM_CEDULA}`
+        return PARAM_ESTUDIANTE_ID
+            ? `enrique_noboa_3ro_sem1_monomios_${PARAM_ESTUDIANTE_ID}`
             : "enrique_noboa_3ro_sem1_monomios_local";
     }
 
-    async function autocompletarDesdePlataforma() {
-        if (!PARAM_CEDULA) return;
-        try {
-            const resp = await fetch(`${PLATAFORMA_API_URL}/api/estudiante/${encodeURIComponent(PARAM_CEDULA)}/`);
-            const data = await resp.json();
-            if (data.encontrado) {
-                document.getElementById("plataforma-badge").classList.remove("hidden");
-                const nameInput = document.getElementById("student-name");
-                if (nameInput) nameInput.value = data.apellidos_nombres;
+    async function autocompletarDesdeLMS() {
+        if (!PARAM_ESTUDIANTE_ID && !PARAM_NOMBRE) return;
 
-                const cursoStr = data.curso || "";
-                const specSelect = document.getElementById("specialty");
-                if (specSelect) {
-                    for (const opt of specSelect.options) {
-                        if (opt.value && cursoStr.toLowerCase().includes(opt.value.toLowerCase())) {
-                            specSelect.value = opt.value;
-                            break;
-                        }
-                    }
+        let nombreFinal = PARAM_NOMBRE;
+        let cursoStr = PARAM_CURSO;
+
+        // Consultar perfil directamente en Supabase si existe estudiante_id
+        if (supabaseClient && PARAM_ESTUDIANTE_ID) {
+            try {
+                const { data: perfil } = await supabaseClient
+                    .from('perfiles')
+                    .select('*, cursos(*)')
+                    .eq('id', PARAM_ESTUDIANTE_ID)
+                    .single();
+
+                if (perfil) {
+                    if (perfil.nombre_completo) nombreFinal = perfil.nombre_completo;
+                    if (perfil.cursos && perfil.cursos.nombre_completo) cursoStr = perfil.cursos.nombre_completo;
+                    else if (perfil.curso) cursoStr = perfil.curso;
                 }
+            } catch (e) {
+                console.warn("Aviso al leer perfil LMS:", e);
+            }
+        }
 
-                const parSelect = document.getElementById("parallel");
-                if (parSelect) {
-                    const matchPar = cursoStr.match(/['"“”]([A-C])['"“”]/i);
-                    if (matchPar) {
-                        parSelect.value = matchPar[1].toUpperCase();
+        if (nombreFinal) {
+            document.getElementById("plataforma-badge").classList.remove("hidden");
+            const nameInput = document.getElementById("student-name");
+            if (nameInput) nameInput.value = nombreFinal;
+        }
+
+        if (cursoStr) {
+            const specSelect = document.getElementById("specialty");
+            if (specSelect) {
+                for (const opt of specSelect.options) {
+                    if (opt.value && cursoStr.toLowerCase().includes(opt.value.toLowerCase())) {
+                        specSelect.value = opt.value;
+                        break;
                     }
                 }
             }
-        } catch (e) {}
+
+            const parSelect = document.getElementById("parallel");
+            if (parSelect) {
+                const matchPar = cursoStr.match(/(?:^|\s|['"“”])([A-C])(?:$|\s|['"“”])/i);
+                if (matchPar) {
+                    parSelect.value = matchPar[1].toUpperCase();
+                }
+            }
+        }
     }
 
     function checkExistingAttempt() {
@@ -1833,6 +1717,16 @@
 
             document.getElementById("form-inputs-wrapper").style.display = "none";
             document.getElementById("btn-submit-container").style.display = "none";
+        }
+    }
+
+    function desbloquearIntentoDocente() {
+        const clave = prompt("Ingrese clave docente para desbloquear intento:");
+        if (clave === "2711") {
+            localStorage.removeItem(getStorageKey());
+            location.reload();
+        } else if (clave !== null) {
+            alert("Clave docente incorrecta.");
         }
     }
 
@@ -1850,9 +1744,7 @@
         }
     }
 
-    /* =========================================================================
-       EXPLORADOR INTERACTIVO DE INTEGRALES DE MONOMIOS EN LA INFOGRAFÍA
-       ========================================================================= */
+    /* EXPLORADOR INTERACTIVO DE INTEGRALES DE MONOMIOS EN LA INFOGRAFÍA */
     function actualizarExploradorIntegral() {
         const tipo = document.getElementById("explorerSelect").value;
         const descEl = document.getElementById("explorer-desc");
@@ -1926,9 +1818,7 @@
         `).join("");
     }
 
-    /* =========================================================================
-       TAREA GUIADA DE 6 PREGUNTAS (CON EXPLICACIÓN PASO A PASO)
-       ========================================================================= */
+    /* TAREA GUIADA DE 6 PREGUNTAS */
     const tareaGuiadaData = [
         {
             tema: "1. Regla de la Constante",
@@ -2049,9 +1939,7 @@
         win.print();
     }
 
-    /* =========================================================================
-       BANCO DE 20 PREGUNTAS DE EVALUACIÓN (0.50 PTS C/U = 10.00 PUNTOS)
-       ========================================================================= */
+    /* BANCO DE 20 PREGUNTAS DE EVALUACIÓN (0.50 PTS C/U = 10.00 PUNTOS) */
     const questions = [
         { id: 1, equationHTML: `<span class="math">Calcula: ∫ 4<var>x</var><sup>3</sup> <var>dx</var></span>`, optionsHTML: [`<span class="math"><var>x</var><sup>4</sup> + <var>C</var></span>`, `<span class="math">4<var>x</var><sup>4</sup> + <var>C</var></span>`, `<span class="math">12<var>x</var><sup>2</sup> + <var>C</var></span>`, `<span class="math"><span class="frac"><span class="num">4</span><span class="den">3</span></span><var>x</var><sup>4</sup> + <var>C</var></span>`], correct: 0 },
         { id: 2, equationHTML: `<span class="math">Calcula: ∫ (−6<var>x</var><sup>2</sup>) <var>dx</var></span>`, optionsHTML: [`<span class="math">−12<var>x</var> + <var>C</var></span>`, `<span class="math">−2<var>x</var><sup>3</sup> + <var>C</var></span>`, `<span class="math">−6<var>x</var><sup>3</sup> + <var>C</var></span>`, `<span class="math">2<var>x</var><sup>3</sup> + <var>C</var></span>`], correct: 1 },
@@ -2150,7 +2038,6 @@
 
         renderQuestions();
 
-        // Actualizar stepper a Paso 4
         for (let i = 1; i <= 3; i++) {
             document.getElementById(`step-pill-${i}`).classList.remove("active");
             document.getElementById(`step-pill-${i}`).classList.add("completed");
@@ -2269,39 +2156,60 @@
         document.getElementById('screen-result').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        await enviarAPlataformaDjango(finalGradeNum);
+        await enviarASupabaseLMS(finalGradeNum);
         await sendToGoogleSheets();
     }
 
-    async function enviarAPlataformaDjango(notaSobre10) {
+    async function enviarASupabaseLMS(notaSobre10) {
         const platBanner = document.getElementById('plataforma-sync-status');
-        if (!PARAM_CEDULA || !PARAM_EVALUACION_ID) {
+
+        if (!supabaseClient) {
             platBanner.className = "sync-status-banner sync-warning no-print";
-            platBanner.innerHTML = "ℹ️ Nota: Para que la calificación se guarde automáticamente en la Plataforma BGU, abre este módulo desde el botón de tu evaluación.";
+            platBanner.innerHTML = "⚠️ Librería de conexión no cargada. Descarga tu comprobante (.txt) o imprime el acta.";
             return;
         }
 
         try {
-            const resp = await fetch(`${PLATAFORMA_API_URL}/api/evaluacion/guardar-nota/`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    cedula: PARAM_CEDULA,
-                    evaluacion_id: PARAM_EVALUACION_ID,
-                    nota: notaSobre10
-                })
-            });
-            const data = await resp.json();
-            if (data.ok) {
+            let idAlumnoFinal = PARAM_ESTUDIANTE_ID;
+
+            // Si el alumno abrió el enlace directo sin pasar por el login del LMS, buscarlo por nombre en perfiles
+            if (!idAlumnoFinal && studentData.name) {
+                const { data: perfiles } = await supabaseClient
+                    .from('perfiles')
+                    .select('id, nombre_completo')
+                    .ilike('nombre_completo', `%${studentData.name.split(' ')[0]}%`);
+
+                if (perfiles && perfiles.length > 0) {
+                    const normBuscado = studentData.name.toLowerCase();
+                    const exacto = perfiles.find(p => normBuscado.includes(p.nombre_completo.toLowerCase()) || p.nombre_completo.toLowerCase().includes(normBuscado));
+                    idAlumnoFinal = exacto ? exacto.id : perfiles[0].id;
+                }
+            }
+
+            const payloadEntrega = {
+                archivo_url: `${window.location.origin}${window.location.pathname}?estudiante=${encodeURIComponent(studentData.name)}`,
+                nota: notaSobre10
+            };
+
+            if (idAlumnoFinal) {
+                payloadEntrega.estudiante_id = idAlumnoFinal;
+            }
+            if (PARAM_ACTIVIDAD_ID && !isNaN(Number(PARAM_ACTIVIDAD_ID))) {
+                payloadEntrega.actividad_id = Number(PARAM_ACTIVIDAD_ID);
+            }
+
+            const { error } = await supabaseClient.from('entregas').insert([payloadEntrega]);
+
+            if (!error) {
                 platBanner.className = "sync-status-banner sync-success no-print";
-                platBanner.innerHTML = `✅ ¡Calificación (${data.nota.toFixed(2)} / 10.00) guardada automáticamente en la Plataforma Matemática BGU para ${data.estudiante}!`;
+                platBanner.innerHTML = `✅ ¡Calificación (${notaSobre10.toFixed(2)} / 10.00) registrada automáticamente en EduMath LMS para ${studentData.name}!`;
             } else {
                 platBanner.className = "sync-status-banner sync-warning no-print";
-                platBanner.innerHTML = `⚠️ No se pudo registrar en la Plataforma BGU: ${data.error || "Error desconocido"}`;
+                platBanner.innerHTML = `⚠️ Aviso al sincronizar con EduMath LMS: ${error.message}. Respaldo en Google Sheets activo.`;
             }
         } catch (error) {
             platBanner.className = "sync-status-banner sync-warning no-print";
-            platBanner.innerHTML = "⚠️ Error de conexión con la Plataforma BGU. Descarga o imprime tu acta como respaldo.";
+            platBanner.innerHTML = "⚠️ Error de red con EduMath LMS. Descarga o imprime tu acta como respaldo.";
         }
     }
 
